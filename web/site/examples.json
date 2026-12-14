@@ -1,0 +1,50 @@
+[
+  {
+    "id": "w2e-filter",
+    "title": "Filter an incoming news stream",
+    "operator": "Semantic filter (fixed question)",
+    "description": "Inspect sem_filter decisions and the records passed downstream."
+  },
+  {
+    "id": "w2e-map",
+    "title": "Extract structured information",
+    "operator": "Semantic map",
+    "description": "Follow two composed mapping steps from news text to structured generated fields."
+  },
+  {
+    "id": "w2e-groups",
+    "title": "Organize records into groups",
+    "operator": "Dynamic generative grouping",
+    "description": "Inspect recorded assignments and generated group labels."
+  },
+  {
+    "id": "w2e-watchlist",
+    "title": "Maintain a standing shortlist",
+    "operator": "Semantic top-k \u00b7 landmark window",
+    "description": "See sem_topk over a landmark window: the best eligible matches since run start, with captured scores and membership."
+  },
+  {
+    "id": "mide-windows",
+    "title": "Rank within semantic windows",
+    "operator": "Semantic top-k \u00b7 closed windows",
+    "description": "Inspect sem_window boundaries and closed-window sem_topk results."
+  },
+  {
+    "id": "mide-aggregate",
+    "title": "Summarize a completed window",
+    "operator": "Window-final aggregation",
+    "description": "Read the generated summary emitted when a captured window closes."
+  },
+  {
+    "id": "w2e-retrieval",
+    "title": "Retrieve against a reference relation",
+    "operator": "Reference-bound cts_filter / cts_topk",
+    "description": "Inspect cts_filter reference-bound subscriptions and cts_topk rankings within closed windows."
+  },
+  {
+    "id": "w2e-mide-join",
+    "title": "Compare two finite collections",
+    "operator": "Finite embedding join",
+    "description": "Inspect recorded matches between two finite collections and trace each pair to its inputs."
+  }
+]

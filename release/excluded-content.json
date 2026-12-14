@@ -1,0 +1,27 @@
+{
+  "policy": "W2E article content and hydrated MiDe22 tweet content are not distributed.",
+  "excluded_paths": [
+    "examples/data/mide.tsv",
+    "examples/recordings/manifest.json",
+    "examples/recordings/mide-aggregate.json",
+    "examples/recordings/mide-windows.json",
+    "examples/recordings/w2e-filter.json",
+    "examples/recordings/w2e-groups.json",
+    "examples/recordings/w2e-map.json",
+    "examples/recordings/w2e-mide-join.json",
+    "examples/recordings/w2e-retrieval.json",
+    "examples/recordings/w2e-watchlist.json",
+    "src/vectraflow/watchlist/data/w2e_cuba_capture.json",
+    "tests/fixtures/watchlist/live-events.ndjson",
+    "tests/fixtures/watchlist/live-snapshot.json"
+  ],
+  "history": "Publish only from a new clean root; do not merge inherited research/release history.",
+  "excluded_patterns": [
+    "local-data/**",
+    "examples/data/**",
+    "examples/recordings/*.json",
+    "src/vectraflow/watchlist/data/*.json",
+    "tests/fixtures/watchlist/*.json",
+    "tests/fixtures/watchlist/*.ndjson"
+  ]
+}

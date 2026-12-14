@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Explore a continuous semantic query: real captured news arrivals, model decisions, and an evolving watchlist. A browser-only VectraFlow research demo.">
+  <title>VectraFlow — A persistent semantic watchlist</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to the interactive demo</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="VectraFlow demo home"><img src="./mark.svg" width="28" height="28" alt=""><span>Vectra<span class="brand-flow">Flow</span></span><span class="brand-note">RESEARCH PREVIEW</span></a>
+    <nav aria-label="Main"><a href="#workspace" class="nav-current">Interactive demo</a><a href="#method">How it works <span aria-hidden="true">↗</span></a></nav>
+  </header>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div><p class="eyebrow">CONTINUOUS SEMANTIC QUERIES <span class="eyebrow-rule"></span> DEMO 01</p><h1 id="page-title">Follow a story as it unfolds.</h1><p class="intro-copy">One standing question. An incoming news stream. A watchlist that keeps the best-matching developments as they arrive.</p></div>
+      <div class="experience-label"><span class="mode-label" id="mode-label"><span class="status-dot"></span> Recorded execution</span><p id="mode-explanation">Real model decisions.<br>Replayed entirely in your browser.</p><a href="#provenance">Inspect the provenance <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="query-panel" aria-labelledby="question-label">
+      <div class="query-caption"><span class="eyebrow" id="question-label">THE STANDING QUESTION</span><span class="fixed-label" id="fixed-label">FIXED IN THIS RECORDING</span></div>
+      <div class="query-body"><h2 id="standing-question">Is this news article important as Cuba–United States relations coverage?</h2><div class="query-parameters"><span>KEEP UP TO <strong id="parameter-k">3</strong></span><span>SCORE CUTOFF <strong id="parameter-threshold">0.50</strong></span></div></div>
+      <div class="query-bottom"><p>Retain the best matches since the run began. Articles can enter, move, or leave as stronger matches arrive.</p><button class="text-button" id="criteria-button" type="button" aria-expanded="false" aria-controls="criteria">Read the criteria <span aria-hidden="true">↓</span></button></div>
+      <div id="criteria" class="criteria" hidden><p id="criteria-text"></p><p class="muted">The recording preserves one query, k and cutoff. Editing a question requires a new live execution; changing playback speed does not change model results.</p></div>
+    </section>
+
+    <section class="player" aria-label="Playback controls">
+      <div class="player-actions"><button class="button button-primary" id="play" type="button" disabled><span class="play-symbol" aria-hidden="true">▶</span><span id="play-label">Loading recording</span></button><button class="button button-quiet" id="replay" type="button" disabled><span aria-hidden="true">↺</span> Replay</button><label class="speed-control">Speed <select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="2">2×</option><option value="4" selected>4×</option><option value="8">8×</option><option value="16">16×</option></select></label></div>
+      <div class="timeline"><div class="timeline-labels"><span id="playback-status">Loading captured execution…</span><span class="mono"><span id="clock">00:00</span><span class="muted" id="duration"> / 01:37</span></span></div><div class="timeline-track"><input id="seek" aria-label="Recording position" type="range" min="0" max="10000" step="1" value="0" disabled><div id="timeline-markers" aria-hidden="true"></div></div><div class="timeline-key"><span><span class="timeline-tick" aria-hidden="true"></span> Captured watchlist updates</span><span id="playback-note">Playback can pause. The captured decisions stay unchanged.</span></div></div>
+    </section>
+
+    <div id="error-banner" class="error-banner" role="alert" hidden></div>
+    <section id="development" class="development" hidden aria-label="Local development API">
+      <details><summary>Local API connection · development only</summary><p>The API allows one active run. Live execution has no pause or seek control. Model endpoints and credentials remain on the server.</p><div class="development-grid"><label>Execution mode<select id="api-mode"><option value="fake">Development fake</option><option value="live">Live inference</option></select></label><label>Question name<input id="api-name" value="Cuba–US relations" maxlength="100"></label><label class="full">Standing yes/no question<textarea id="api-question" rows="3"></textarea></label><label>k<input type="number" id="api-k" min="1" max="10" value="3"></label><label>Eligibility threshold<input id="api-threshold" type="number" min="0" max="1" step="0.05" value="0.5"></label></div><div class="development-actions"><button id="api-connect" class="button" type="button">Start local API run</button><button id="recording-return" class="button button-quiet" type="button">Return to browser recording</button></div></details>
+    </section>
+
+    <section class="workspace" id="workspace" aria-label="Streaming news and semantic watchlist">
+      <div class="workspace-heading"><span class="eyebrow">EXECUTION VIEW</span><div class="run-stats" aria-label="Run statistics"><span><b id="count-arrivals">0</b><span class="stat-label"> / <span id="total-articles">100</span> arrived</span></span><span><b id="count-decisions">0</b><span class="stat-label"> decisions</span></span><span><b id="count-updates">0</b><span class="stat-label"> updates</span></span><span><b id="count-replacements">0</b><span class="stat-label"> replacements</span></span></div></div>
+      <div class="workspace-grid">
+        <section class="stream-section" aria-labelledby="stream-title"><div class="section-heading"><div><span class="section-number">01</span><h2 id="stream-title">Incoming stream</h2></div><span class="section-note" id="stream-date">W2E · 2016 news</span></div><div class="stream-toolbar"><div class="filter-group" role="group" aria-label="Filter incoming articles"><button type="button" data-filter="all" aria-pressed="true">All articles</button><button type="button" data-filter="eligible" aria-pressed="false">Eligible</button><button type="button" data-filter="retained" aria-pressed="false">In watchlist</button></div><label class="follow-control"><input id="follow" type="checkbox" checked> Follow arrivals</label></div><div class="article-feed" id="article-feed" tabindex="0" aria-label="Incoming articles"><div class="empty-stream" id="empty-stream"><span class="empty-stream-lines" aria-hidden="true"><i></i><i></i><i></i></span><h3>The stream starts here.</h3><p>Start the replay to see news arrive and receive a model decision. The standing question stays active throughout.</p></div></div><div class="stream-footnote"><span id="stream-visible">No articles yet</span><span>Click an article to inspect its recorded decision.</span></div></section>
+        <section class="watchlist-section" aria-labelledby="watchlist-title"><div class="section-heading"><div><span class="section-number">02</span><h2 id="watchlist-title">Persistent watchlist</h2></div><span class="revision" id="revision">REV 00</span></div><div class="watchlist-subheading"><span>Best matching so far</span><span>MODEL SCORE</span></div><div id="watchlist" class="watchlist"></div><p class="score-note">Scores reflect the model’s answer to the standing question. They are not calibrated confidence or fact checks.</p><div class="changes-heading"><h3>What changed</h3><span class="mono" id="change-count">0 updates</span></div><div class="change-log" id="change-log"><p class="muted">Actual entries, movements and departures will appear here.</p></div><p class="sr-only" id="rank-announcement" role="status" aria-live="polite"></p></section>
+      </div>
+    </section>
+
+    <details class="event-log" id="event-log"><summary><span>Event log <span class="mono subtle">watchlist.v1</span></span><span class="mono" id="event-count">0 events</span></summary><div class="event-log-top"><p>Actual protocol events for the current playback. Original timings remain in the event data.</p><button type="button" id="download" class="text-button" disabled>Download NDJSON <span aria-hidden="true">↓</span></button></div><div id="event-rows" class="event-rows"></div></details>
+
+    <section class="method" id="method" aria-labelledby="method-title"><div><p class="eyebrow">WHY A CONTINUOUS QUERY?</p><h2 id="method-title">Keep the question running.</h2><p>The query is registered once. As articles arrive, the system scores them and maintains sem_topk over a landmark window starting at run creation. You can inspect useful results before the stream finishes.</p></div><ol class="method-steps"><li><span>01</span><div><h3>Articles arrive</h3><p>Other topics flow through alongside the story you are following.</p></div></li><li><span>02</span><div><h3>The standing question is applied</h3><p>A Jev model returns an answer score for each article.</p></div></li><li><span>03</span><div><h3>sem_topk updates the watchlist</h3><p>Captured ranking updates show the best matches since the run began, without resetting at topic changes.</p></div></li></ol></section>
+    <details class="provenance" id="provenance"><summary><span>Execution provenance</span><span>Model, checkpoint &amp; recording <span aria-hidden="true">↗</span></span></summary><dl id="provenance-fields"></dl><p class="muted" id="provenance-note">The source execution monitored Cuba and NATO; this public recording shows the Cuba query. Timings cover the original two-query batch. No per-article explanation was captured, and none is generated here.</p></details>
+  </main>
+  <footer class="site-footer wrap"><span class="footer-brand">VectraFlow <span>Continuous semantic queries</span></span><span id="footer-mode">Static replay · zero inference requests</span></footer>
+
+  <dialog id="inspector" aria-labelledby="inspector-title"><div class="inspector-top"><span class="eyebrow" id="inspector-category">ARTICLE INSPECTOR</span><button id="inspector-close" type="button" aria-label="Close inspector">×</button></div><h2 id="inspector-title">Article</h2><div id="inspector-body"></div></dialog>
+  <noscript><div class="error-banner wrap">JavaScript is needed to replay the captured execution. No inference service is required.</div></noscript>
+</body>
+</html>

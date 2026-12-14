@@ -1,0 +1,14 @@
+# Source-checkout Studio client runtime, Python 3.12. Install CPU torch first:
+# python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+# No vLLM server or model weights are required for fake/remote inference.
+-r requirements-watchlist.txt
+numpy==1.26.4
+pandas==2.3.1
+scipy==1.15.3
+scikit-learn==1.7.1
+openai==1.90.0
+ollama==0.1.9
+pydantic==2.11.7
+torch==2.7.1
+transformers==4.55.4
+sentence-transformers==3.4.1

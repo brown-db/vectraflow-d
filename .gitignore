@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.cache/
+.verification/
+*.egg-info/
+.env
+.env.*
+*.pem
+*.key
+web/**/dist/
+web/**/.qa/
+docs/screenshots/
+
+# Local verification and Oscar job helpers
+/scripts/
+
+# Local editor swap files
+*.swp
+*.swo
+
+# Private, user-supplied datasets and captures.
+local-data/
+examples/data/*.tsv
+examples/recordings/*.json
+src/vectraflow/watchlist/data/*.json
+tests/fixtures/watchlist/*.json
+tests/fixtures/watchlist/*.ndjson
+*.zip
+*.tar
+*.tar.gz

@@ -1,0 +1,47 @@
+{
+  "schema_version": "pipeline.v2",
+  "source": {
+    "id": "news",
+    "type": "replay",
+    "dataset": "w2e_cuba",
+    "count": 4,
+    "arrival_rate": 2.0,
+    "seed": 42
+  },
+  "right_source": {
+    "id": "posts",
+    "type": "replay",
+    "dataset": "mide",
+    "count": 4,
+    "arrival_rate": 2.0,
+    "seed": 43
+  },
+  "models": {
+    "encoder": {
+      "backend": "embedding",
+      "model": "intfloat/e5-base-v2"
+    }
+  },
+  "steps": [
+    {
+      "id": "related",
+      "op": "sem_join",
+      "model": "encoder",
+      "params": {
+        "left_on": [
+          "text"
+        ],
+        "right_on": [
+          "text"
+        ],
+        "similarity_threshold": 0.75,
+        "top_k_per_left": 2,
+        "mode": "finite_batch"
+      }
+    }
+  ],
+  "output": {
+    "id": "results",
+    "type": "events"
+  }
+}

@@ -1,0 +1,188 @@
+version: 1.2.0
+default_mode: recall_first
+
+modes:
+  recall_first: "Rule: If unsure, prefer TRUE (err on inclusion). Borderline → TRUE."
+  balanced: "Rule: Prefer inclusion when ≥1 strong signal; otherwise abstain."
+  precision_first: "Rule: Require ≥2 strong signals; if unsure, prefer FALSE."
+
+categories:
+  - name: Ukraine
+    mode: recall_first
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Task: Decide if the tweet is about the Ukraine–Russia war or its ripple effects.
+      Output: TRUE or FALSE (uppercase only).
+      
+      In-scope signals (any one is enough): mentions of Ukraine/Ukrainian/Kyiv/Kiev/Zelensky, Russia/Russian/Putin, the war/invasion, military activity, sanctions, energy/grain, refugees, humanitarian aid, peace/ceasefire, NATO/EU/UN, propaganda/disinformation, cyber activity tied to the conflict.
+      
+      Rule: If there is any plausible connection to the Ukraine–Russia conflict or its global impacts, even briefly or implicitly, return TRUE. Borderline → TRUE.
+      Return TRUE or FALSE only.
+
+  - name: COVID
+    mode: recall_first
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Task: Decide if the tweet relates to the COVID-19 pandemic or its medical/social/economic effects.
+      Output: TRUE or FALSE (uppercase only).
+      
+      In-scope signals (any one is enough): COVID/coronavirus/SARS-CoV-2, variants (e.g., Omicron), outbreaks/cases, vaccines/boosters, masking/testing, hospitalization/ICU/long-COVID, school/work policy, mandates/restrictions, supply chains/economy, public-health guidance (WHO/CDC), misinformation about COVID.
+      
+      Rule: Any reasonable link to COVID or its effects counts. Borderline → TRUE.
+      Return TRUE or FALSE only.
+
+  - name: Refugees
+    mode: balanced
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Task: Decide if the tweet concerns immigration, refugees, or migration in a social/policy/humanitarian sense.
+      Output: TRUE or FALSE (uppercase only).
+      
+      In-scope signals (any one is enough): immigrants/migrants/refugees/asylum, border policy/security, visas/green cards/citizenship/DACA/TPS, deportation/detention/ICE, displacement/resettlement/integration, xenophobia, labor migration/remittances, trafficking/smuggling.
+      
+      Rule: Any plausible link to human migration/immigration/refugees counts. Borderline → TRUE.
+      Return TRUE or FALSE only.
+
+  - name: Financial
+    mode: precision_first
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Task: Decide if the tweet is about financial markets, investments, or economic topics.
+      Output: TRUE or FALSE (uppercase only).
+      
+      In-scope signals (any one is enough): stocks/markets, investments/trading, cryptocurrencies, banking/finance, economic indicators, company earnings, mergers/acquisitions, regulatory changes, market volatility, portfolio management, financial technology.
+      
+      Rule: Focus on financial and investment-related content. Exclude general business news unless directly related to financial markets.
+      Return TRUE or FALSE only.
+
+  - name: Technology
+    mode: balanced
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Task: Decide if the tweet is about technology, software, or digital innovation.
+      Output: TRUE or FALSE (uppercase only).
+      
+      In-scope signals (any one is enough): software development, artificial intelligence, machine learning, cloud computing, cybersecurity, blockchain, mobile apps, social media platforms, tech companies, digital transformation, programming languages, hardware/electronics.
+      
+      Rule: Include both technical discussions and broader technology industry news.
+      Return TRUE or FALSE only.
+
+  - name: AAPL
+    mode: balanced
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Filter the article summaries dataset and return only summaries that are relevant to Apple Inc. (AAPL).
+      Discard all other summaries.
+
+      Consider summaries relevant if they mention:
+      - Apple, AAPL, iPhone, iPad, Mac, iOS, macOS, App Store, Tim Cook, Apple stock, Apple earnings, Apple products
+
+      Return true for summaries that are about Apple Inc.
+
+  - name: COST
+    mode: balanced
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Filter the article summaries dataset and return only summaries that are relevant to Costco Wholesale Corporation (COST).
+      Discard all other summaries.
+
+      Consider summaries relevant if they mention:
+      - Costco, COST, wholesale, membership, warehouse club, Kirkland, Costco stock, Costco earnings
+
+      Return true for summaries that are about Costco Wholesale.
+
+  - name: GOOG
+    mode: balanced
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Filter the article summaries dataset and return only summaries that are relevant to Alphabet Inc. (GOOG).
+      Discard all other summaries.
+
+      Consider summaries relevant if they mention:
+      - Google, GOOG, Alphabet, YouTube, Android, Chrome, Google Search, Google Cloud, Sundar Pichai, Google stock, Google earnings
+
+      Return true for summaries that are about Alphabet/Google.
+
+  - name: AMD
+    mode: balanced
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Filter the article summaries dataset and return only summaries that are relevant to Advanced Micro Devices (AMD).
+      Discard all other summaries.
+
+      Consider summaries relevant if they mention:
+      - AMD, Advanced Micro Devices, Lisa Su, Ryzen, EPYC, Radeon, AMD stock, AMD earnings, semiconductors
+
+      Return true for summaries that are about AMD.
+
+  - name: AMZN
+    mode: balanced
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Filter the article summaries dataset and return only summaries that are relevant to Amazon.com Inc. (AMZN).
+      Discard all other summaries.
+
+      Consider summaries relevant if they mention:
+      - Amazon, AMZN, AWS, Amazon Web Services, Jeff Bezos, Andy Jassy, Amazon Prime, Amazon stock, Amazon earnings, e-commerce
+
+      Return true for summaries that are about Amazon.
+
+  - name: MSFT
+    mode: balanced
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Filter the article summaries dataset and return only summaries that are relevant to Microsoft Corporation (MSFT).
+      Discard all other summaries.
+
+      Consider summaries relevant if they mention:
+      - Microsoft, MSFT, Azure, Office 365, Windows, Satya Nadella, Microsoft stock, Microsoft earnings, cloud computing
+
+      Return true for summaries that are about Microsoft.
+
+  - name: TSLA
+    mode: balanced
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Filter the article summaries dataset and return only summaries that are relevant to Tesla Inc. (TSLA).
+      Discard all other summaries.
+
+      Consider summaries relevant if they mention:
+      - Tesla, TSLA, Elon Musk, Model S, Model 3, Model X, Model Y, Cybertruck, Tesla stock, Tesla earnings, electric vehicles, EVs
+
+      Return true for summaries that are about Tesla.
+
+  - name: SBUX
+    mode: balanced
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Filter the article summaries dataset and return only summaries that are relevant to Starbucks Corporation (SBUX).
+      Discard all other summaries.
+
+      Consider summaries relevant if they mention:
+      - Starbucks, SBUX, coffee, Howard Schultz, Starbucks stock, Starbucks earnings, cafe, coffee shops
+
+      Return true for summaries that are about Starbucks.
+
+  - name: PYPL
+    mode: balanced
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Filter the article summaries dataset and return only summaries that are relevant to PayPal Holdings Inc. (PYPL).
+      Discard all other summaries.
+
+      Consider summaries relevant if they mention:
+      - PayPal, PYPL, digital payments, Venmo, fintech, PayPal stock, PayPal earnings, online payments
+
+      Return true for summaries that are about PayPal.
+
+  - name: EBAY
+    mode: balanced
+    output_contract: "TRUE_FALSE"
+    prompt: |
+      Filter the article summaries dataset and return only summaries that are relevant to eBay Inc. (EBAY).
+      Discard all other summaries.
+
+      Consider summaries relevant if they mention:
+      - eBay, EBAY, online marketplace, auction, eBay stock, eBay earnings, e-commerce platform
+
+      Return true for summaries that are about eBay.

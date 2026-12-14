@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7f2"><meta name="description" content="VectraFlow-D: companion software to Continuous Prompts, with a research monitor and the VectraFlow Studio workbench."><title>Get started · VectraFlow-D</title><link rel="icon" href="../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/site.css"></head>
+<body class="project-site"><a class="skip-link" href="#main">Skip to content</a>{{PROJECT_HEADER}}<main class="page-width" id="main">
+<section class="page-intro"><p class="eyebrow">Library and local Studio</p><h1>Get started</h1><p class="lede">Install VectraFlow-D from source, then compose and run a query in VectraFlow Studio or through Python.</p></section>
+<section class="section-rule split"><div><p class="eyebrow">Installation</p><h2>A source checkout</h2></div><div><p>The verified route uses Python 3.12 on Linux x86-64 with CPU PyTorch. Browser assets and examples are repository-relative, so use a full checkout.</p><p>Clone the <a href="{{CODE_URL}}">source repository</a> and run:</p><pre><code>git clone --branch {{CODE_REF}} {{CODE_URL}}.git
+cd vectraflow-d
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install 'pip&gt;=26.2.2'
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.7.1
+python -m pip install -r requirements-studio.txt
+python -m pip check
+export PYTHONPATH="$PWD/src:$PWD"</code></pre><p><code>requirements-studio.txt</code> installs the Studio dependencies. The separate PyTorch command selects CPU wheels. Use this verified requirements-file route: the current Poetry configuration includes the CUDA/vLLM serving stack.</p><p>Follow the <a href="{{SOURCE_URL}}/README.md">installation guide in the repository</a> for dependencies and real backend configuration. The CPU client does not require a GPU server or model download. Other operating systems have not been verified by this release check.</p></div></section>
+<section class="section-rule split"><div><p class="eyebrow">Python library</p><h2>Validate, then execute</h2></div><div><p>The <code>vectraflow</code> Python namespace provides the pipeline interface. Save a pipeline configuration from Studio as pipeline.json. The code below validates it and executes the graph with its configured inputs and model service.</p><pre><code>import asyncio
+import json
+from pathlib import Path
+from vectraflow.pipeline.spec import PipelineSpec, executable_plan
+from vectraflow.pipeline.runtime import materialize
+
+spec = PipelineSpec.model_validate(json.loads(
+    Path("pipeline.json").read_text()
+))
+plan = executable_plan(spec)
+print(plan)
+
+async def main():
+    run = await materialize(spec)
+    result = await run.execute()
+    print(result["snapshot"]["counts"])
+
+asyncio.run(main())</code></pre><p>The command-line interface provides validation and execution using the same contract:</p><pre><code>python -m vectraflow.pipeline validate pipeline.json
+python -m vectraflow.pipeline run pipeline.json</code></pre><p>Read the <a href="{{SOURCE_URL}}/docs/local_development.md">pipeline contract in the repository</a> for supported compositions and model profiles.</p></div></section>
+<section class="section-rule split"><div><p class="eyebrow">Local Studio</p><h2>Inspect the plan<br>and follow execution.</h2></div><div><pre><code>python -m vectraflow.pipeline.studio --port 8081</code></pre><p>Open <code>http://127.0.0.1:8081</code>. Create or import a pipeline, configure its inputs and model service, select Validate, inspect the plan and choose Run. Save its configuration as <code>pipeline.json</code> to use it with the Python and command-line examples above.</p><p>For semantic decisions, follow the installation guide to configure a compatible model service in the Studio server environment. Keep endpoints and credentials server-side.</p><p>Studio runs on localhost with one active run and in-memory history. Export a configuration to reuse your draft.</p></div></section>
+</main>{{PROJECT_FOOTER}}<noscript><p class="page-width note">The project pages are readable without JavaScript. Interactive examples require JavaScript.</p></noscript></body></html>

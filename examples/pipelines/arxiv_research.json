@@ -1,0 +1,61 @@
+{
+  "schema_version": "pipeline.v2",
+  "source": {
+    "id": "arxiv",
+    "type": "rss",
+    "url": "https://rss.arxiv.org/rss/cs.AI",
+    "poll_interval_s": 3600.0,
+    "max_records": null,
+    "max_duration_s": null,
+    "initial_max_records": 100,
+    "initial_max_age_hours": null
+  },
+  "models": {
+    "decision": {
+      "backend": "fake",
+      "model": "development-fake"
+    }
+  },
+  "steps": [
+    {
+      "id": "research_filter",
+      "op": "sem_filter",
+      "model": "decision",
+      "params": {
+        "question": "Does this paper propose, evaluate, or analyze semantic stream processing, continuous queries over unstructured data, or techniques for efficient LLM inference (including serving, batching, caching, routing, or small-model cascades)? Exclude papers that merely use an LLM for an unrelated application without studying these systems questions.",
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "research_watch",
+      "op": "sem_topk",
+      "model": "decision",
+      "params": {
+        "scope": "landmark",
+        "publication": "incremental_state",
+        "k": 10,
+        "eligibility_threshold": 0.5,
+        "questions": [
+          {
+            "id": "semantic-streams",
+            "name": "Semantic stream processing",
+            "question": "Would this paper be useful to a researcher building continuous semantic queries over arriving text? Prioritize semantic stream operators, incremental processing, online filtering/ranking/windowing, and query execution systems. A passing mention of streaming or an unrelated use of an LLM is not sufficient."
+          },
+          {
+            "id": "efficient-inference",
+            "name": "Efficient LLM inference",
+            "question": "Does this paper contain a concrete method or systems evaluation that could reduce the latency, compute, or cost of repeated LLM decisions over incoming documents? Prioritize inference serving, batching, caching, cascades, routing, and reuse across queries; exclude efficiency claims confined to unrelated model training."
+          }
+        ]
+      }
+    }
+  ],
+  "output": {
+    "id": "results",
+    "type": "events"
+  },
+  "history": {
+    "server_events": 2000,
+    "browser_events": 1000
+  }
+}

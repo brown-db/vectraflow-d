@@ -1,0 +1,50 @@
+{
+  "schema_version": "pipeline.v2",
+  "source": {
+    "id": "news",
+    "type": "rss",
+    "url": "https://feeds.bbci.co.uk/news/rss.xml",
+    "poll_interval_s": 30.0,
+    "max_records": null,
+    "max_duration_s": null
+  },
+  "models": {
+    "decision": {
+      "backend": "fake",
+      "model": "development-fake"
+    }
+  },
+  "steps": [
+    {
+      "id": "cuba_filter",
+      "op": "sem_filter",
+      "model": "decision",
+      "params": {
+        "question": "Does this article report a concrete development in Cuba\u2013United States diplomatic, travel, or trade relations?",
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "cuba_watch",
+      "op": "sem_topk",
+      "model": "decision",
+      "params": {
+        "scope": "landmark",
+        "publication": "incremental_state",
+        "k": 3,
+        "eligibility_threshold": 0.5,
+        "questions": [
+          {
+            "id": "cuba-us",
+            "name": "Cuba\u2013US relations",
+            "question": "Is this news article important as Cuba\u2013United States relations coverage?\nYes for a concrete diplomatic, travel, or policy development (flights, cruises, an official visit, the embargo).\nNo if it is not about Cuba\u2013US relations, or only a passing mention."
+          }
+        ]
+      }
+    }
+  ],
+  "output": {
+    "id": "results",
+    "type": "events"
+  }
+}

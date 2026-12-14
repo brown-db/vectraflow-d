@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2"><title>VectraFlow Studio · local workbench</title>
+  <link rel="icon" href="/shared/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/studio.css?v=studio-import-2"><script type="module" src="/app.js?v=studio-import-2"></script>
+</head>
+<body class="studio">
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <header class="studio-header"><a class="studio-brand" href="/"><img src="/shared/mark.svg" alt="" width="26" height="26">Vectra<span>Flow</span><small>STUDIO</small></a><span class="local-label"><i></i> Local workbench</span></header>
+  <main id="workspace">
+    <div class="studio-heading"><div><p class="eyebrow">CONTINUOUS SEMANTIC QUERIES</p><h1>Build a query. Watch it run.</h1><p class="studio-intro">Configure a supported pipeline, inspect the executable plan, and follow its actual operator events.</p></div><p id="backend-status" class="backend-status">Connecting to the local service…</p></div>
+    <div class="workbar"><nav class="workspace-tabs" aria-label="Workspace"><button data-tab="configure" aria-selected="true">01 <span>Configure</span></button><button data-tab="processing" aria-selected="false">02 <span>Processing</span></button><button data-tab="report" aria-selected="false">03 <span>Report</span></button></nav><div class="run-controls"><span id="run-status" role="status">No run</span><button id="validate" class="button button-quiet">Validate</button><button id="run" class="button button-primary" disabled>Run pipeline <span aria-hidden="true">↗</span></button><button id="cancel" class="button button-quiet" disabled>Cancel run</button></div></div>
+    <div id="notice" class="studio-notice" role="status">Loading bundled examples…</div>
+    <div id="errors" class="studio-errors" role="alert" hidden></div>
+    <section class="recording-bar" aria-label="Recorded executions">
+      <label>Recorded live execution <select id="recording" aria-label="Recorded pipeline"><option value="">Choose a recording…</option></select></label>
+      <label class="button button-quiet recording-import">Open recording JSON<input id="recording-file" type="file" accept=".json,application/json"></label>
+      <button id="download-v2-config" class="text-button" hidden>Download pipeline.v2 configuration ↓</button>
+      <button id="return-editor" class="text-button" hidden>Return to editable Studio</button>
+      <p id="recording-note">Inspect a saved run without inference. You can also open a downloaded recording locally.</p>
+      <p id="recording-feedback" role="status" aria-live="polite" data-state="idle"></p>
+      <div id="playback-controls" class="playback-controls" hidden>
+        <button id="play-recording" class="button button-primary">Play</button><button id="restart-recording" class="button button-quiet">Restart</button>
+        <label>Speed <select id="recording-speed" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <label class="playback-seek">Captured time <input id="recording-seek" aria-label="Seek recorded execution" type="range" min="0" max="1000" step="1" value="0"></label>
+        <span id="recording-clock" class="mono subtle" aria-live="off">0.00 / 0.00 s</span>
+      </div>
+    </section>
+    <section class="flow-section" aria-label="Validated executable flow"><div class="section-kicker"><span>EXECUTABLE PLAN</span><span id="plan-status">Awaiting validation</span></div><div id="flow" class="studio-flow"><p class="muted">Validate the specification to see the flow that will actually execute.</p></div></section>
+    <section id="pane-configure" class="workspace-pane configure-grid">
+      <div class="editor-section"><div class="panel-heading"><h2>Pipeline specification</h2><label class="example-label">Template <select id="example" aria-label="Pipeline template"></select></label></div><div class="author-tabs" role="tablist" aria-label="Authoring view"><button id="author-form-tab" data-author="form" role="tab" aria-selected="true" aria-controls="author-form">Parameters</button><button id="author-json-tab" data-author="json" role="tab" aria-selected="false" aria-controls="author-json">JSON</button><a href="/api/schema" target="_blank" rel="noopener">View schema ↗</a></div>
+        <div class="configuration-actions"><button id="export-config" class="button button-quiet">Export configuration JSON ↓</button><button id="import-config" class="button button-quiet">Import configuration JSON…</button><input id="config-file" type="file" accept=".json,application/json" hidden><p id="config-feedback" class="field-hint" role="status">Configuration only · excludes execution history.</p></div>
+        <div id="author-form" role="tabpanel" aria-labelledby="author-form-tab"><p id="form-status" class="form-status" role="status">Loading schema…</p><div id="schema-form"></div></div>
+        <div id="author-json" role="tabpanel" aria-labelledby="author-json-tab" hidden><div class="editor-caption"><span id="spec-version" class="mono">pipeline.v2 · JSON</span><span>Shared with parameter forms</span></div><label class="sr-only" for="spec">Editable pipeline JSON</label><textarea id="spec" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" aria-describedby="editor-help"></textarea></div>
+        <div class="editor-footer" id="editor-help">Both editors change the same draft. Every edit requires revalidation.</div></div>
+      <aside class="node-section"><div class="panel-heading"><h2>Selected node</h2><span id="node-tag" class="mono subtle">—</span></div><div id="node-details" class="node-details"><p class="muted">Select a node in the validated flow to inspect its parameters and runtime binding.</p></div><details class="mode-help"><summary>Models and execution modes</summary><p>Fake mode executes the real graph with deterministic synthetic scores. Those scores have no semantic meaning.</p><p>Jev mode requires a served model alias and server-side endpoint configuration. Checkpoint verification is the default. Compatible servers such as llama.cpp can explicitly use model_identity verification; this checks the model ID without verifying its weights. The editor never accepts endpoint URLs or credentials. There is no automatic fallback.</p></details></aside>
+    </section>
+    <section id="pane-processing" class="workspace-pane" hidden>
+      <div class="execution-summary"><div><h2>Execution stream</h2><p id="execution-label" class="muted">Run a validated pipeline to inspect actual execution.</p></div><div class="execution-actions"><span id="connection" class="mono subtle">Not connected</span><button id="reconnect" class="text-button" disabled>Reconnect</button><button id="snapshot" class="text-button" disabled>Refresh snapshot</button></div></div>
+      <div id="progress" class="studio-progress" aria-label="Source progress"><span></span></div>
+      <div class="run-totals" id="run-totals"></div>
+      <p id="source-note" class="source-note" hidden></p>
+      <p id="history-note" class="field-hint" role="status"></p>
+      <div class="processing-grid"><section class="inspection-section"><div class="panel-heading"><h2 id="inspector-title">Step inspector</h2><span id="event-count" class="mono subtle">0 events</span></div><div class="inspector-tabs"><button data-inspect="events" aria-selected="true">Events</button><button data-inspect="inputs" aria-selected="false">Referenced inputs</button><span id="selection-note" class="mono subtle"></span></div><div id="event-table" class="event-table-wrap"><p class="empty">Select a logical step to inspect its events.</p></div><div id="input-list" class="input-list" hidden></div><p class="inspector-footnote">Exact step attribution · click an event for its full payload. Shared runtime nodes retain separate logical step IDs.</p></section><section class="results-section"><div class="panel-heading"><h2>Results</h2><span id="result-kind" class="mono subtle">Typed output views</span></div><div id="results"><p class="empty">Results appear here as operators emit them. Every event is also available in the generic inspector.</p></div></section></div>
+      <details class="provenance"><summary>Execution provenance <span>Models, checkpoint &amp; implementation hashes ↗</span></summary><pre id="provenance">No run started.</pre></details>
+    </section>
+    <section id="pane-report" class="workspace-pane" hidden><div class="execution-summary"><div><h2>Run report</h2><p class="muted">Cumulative counts and timing samples since run start. No inferred accuracy or confidence.</p></div><button id="export" class="button button-quiet" disabled>Export retained history NDJSON ↓</button></div><p id="report-history-note" class="field-hint" role="status"></p><div id="report-summary" class="report-summary"></div><div class="report-table-wrap"><table class="report-table"><thead><tr><th>Logical step</th><th>Events by type</th><th>Processing samples</th><th>Arrival → emission samples</th></tr></thead><tbody id="report-steps"></tbody></table></div><p class="report-note">Means describe the samples emitted by each step. Arrival timings may have one sample per referenced input; they are not operator processing time. End-to-end elapsed time includes replay pacing and cleanup.</p><details class="report-plan"><summary>Original plan and specification · JSON</summary><p id="report-original-note" class="field-hint"></p><pre id="report-plan"></pre></details></section>
+    <footer class="studio-footer"><span>VectraFlow Studio <span class="mono">pipeline.v2</span></span><span>Local execution · one active run · replay and RSS/Atom</span></footer>
+  </main>
+  <dialog id="detail"><div class="dialog-heading"><h2 id="detail-title">Event detail</h2><button id="detail-close" class="text-button" aria-label="Close detail">Close ×</button></div><div id="detail-body"></div></dialog>
+</body></html>

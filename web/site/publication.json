@@ -1,0 +1,24 @@
+{
+  "code_url": "https://github.com/brown-db/vectraflow-d",
+  "paper_url": "papers/vectraflow-d.pdf",
+  "authors": [
+    {
+      "name": "Peter Popescu"
+    },
+    {
+      "name": "Shu Chen"
+    },
+    {
+      "name": "Ugur Cetintemel"
+    },
+    {
+      "name": "Deepti Raghavan"
+    }
+  ],
+  "publication_note": "VectraFlow-D is the companion software release to Continuous Prompts. The whitepaper describes the implementation and supported functionality.",
+  "redistribution_note": "W2E article content and hydrated MiDe22 tweet content are intentionally not distributed in this repository, website, downloads or release history. Users obtain and supply these datasets locally. arXiv descriptive metadata is available under CC0 1.0.",
+  "code_ref": "main",
+  "continuous_prompts_url": "https://arxiv.org/abs/2512.03389v2",
+  "website_url": null,
+  "unlisted": true
+}

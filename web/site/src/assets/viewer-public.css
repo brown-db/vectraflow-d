@@ -1,0 +1,35 @@
+.public-viewer-nav {max-width:1440px;margin:auto;padding:16px 44px 0;display:flex;gap:26px;font-size:14px;}
+.viewer-guide {border-left:3px solid var(--accent);background:var(--accent-soft);padding:20px 24px;margin-bottom:24px;max-width:1000px;font-size:16px;line-height:1.7;}
+.viewer-guide p+p {margin-top:12px;font-size:14px;color:var(--muted);}
+.viewer-guide .text-button {font-size:16px;text-decoration:underline;}
+.studio .studio-intro {font-size:16px;line-height:1.7;}
+.studio .local-label,.studio .backend-status {font-size:13px;}
+.replay-only .recording-bar>label,.replay-only .playback-controls>label,.replay-only .recording-bar>p {font-size:14px;}
+.replay-only .recording-bar select {font-size:14px;}
+.replay-only .recording-import {display:none;}
+.replay-only #reconnect,.replay-only #snapshot {display:none;}
+.replay-only .studio-footer {font-size:13px;}
+@media(max-width:650px) {.public-viewer-nav {padding-inline:20px;flex-wrap:wrap;gap:18px;}.studio-header {height:auto;min-height:85px;flex-wrap:wrap;gap:15px;padding-block:20px;}.studio-brand small {font-size:9px;margin-left:9px;padding-left:10px;}.local-label {width:100%;}.viewer-guide {padding:16px;}.studio-heading {align-items:start;}.backend-status {text-align:left;}}
+.public-viewer-nav a {display:inline-block;}
+.public-viewer-nav a:last-child {display:inline-block;}
+
+/* The public recording page uses the same project shell on every navigation.
+   Studio's original heading remains in the DOM for its existing adapter only. */
+.replay-only .studio-heading {display:none;}
+.studio main {width:min(1152px,calc(100% - 96px));max-width:none;margin-inline:auto;padding-inline:0;}
+.studio .public-viewer-intro .eyebrow {font-size:12px;}
+.studio .public-viewer-intro h1 {font-size:clamp(36px,4.3vw,54px);line-height:1.15;}
+.studio .project-header nav {gap:22px;font-size:14px;}
+@media(max-width:1000px) {.studio main {width:calc(100% - 56px);}}
+@media(max-width:650px) {.studio main {width:calc(100% - 36px);}.studio .project-header nav {gap:5px 18px;}}
+.studio .public-viewer-intro {font-size:16px;line-height:1.7;}
+
+.viewer-guide {border:0;background:none;padding:0;max-width:none;}
+
+.studio .workspace-tabs button,.studio .inspector-tabs button {border-radius:0;}
+.back-to-examples {display:inline-block;margin-bottom:16px;font-size:14px;}
+.studio .generic-output>summary {display:block;overflow-wrap:anywhere;}
+.studio .generic-output>summary>span {margin-left:12px;}
+.studio .generic-output>summary .output-preview {display:block;margin:10px 0 0;font:14px/1.7 var(--sans);color:var(--ink);}
+.studio .generic-output>summary .output-preview .output-excerpt {font:14px/1.7 var(--sans);color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;}
+.studio .generic-output>summary .output-preview .output-field {font:12px/1.7 var(--sans);display:block;margin-top:6px;color:var(--muted);font-size:12px;}

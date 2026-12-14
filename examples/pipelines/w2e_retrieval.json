@@ -1,0 +1,102 @@
+{
+  "schema_version": "pipeline.v2",
+  "source": {
+    "id": "news",
+    "type": "replay",
+    "dataset": "w2e_cuba",
+    "count": 6,
+    "arrival_rate": 1.0,
+    "seed": 42
+  },
+  "models": {
+    "boundary": {
+      "backend": "fake",
+      "model": "development-fake"
+    },
+    "writer": {
+      "backend": "generative",
+      "model": "Qwen/Qwen3.5-4B@851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+    }
+  },
+  "steps": [
+    {
+      "id": "route",
+      "op": "cts_filter",
+      "model": "boundary",
+      "params": {
+        "reference": "countries",
+        "intents": [
+          {
+            "id": "developments",
+            "instruction": "Does this article describe a concrete diplomatic, trade or travel development involving the referenced country?",
+            "template_model": "writer"
+          }
+        ],
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "stories",
+      "op": "sem_window",
+      "model": "boundary",
+      "params": {
+        "instruction": "Do these consecutive articles cover the same continuing topic?",
+        "threshold": 0.5,
+        "max_window_size": 3
+      }
+    },
+    {
+      "id": "rank",
+      "op": "cts_topk",
+      "model": "boundary",
+      "params": {
+        "scope": "closed_window",
+        "publication": "window_close",
+        "route_step": "route",
+        "k": 2
+      }
+    }
+  ],
+  "output": {
+    "id": "results",
+    "type": "events"
+  },
+  "references": {
+    "id": "countries",
+    "fields": {
+      "country": "str"
+    },
+    "max_rows": 3,
+    "rows": [
+      {
+        "id": "cuba",
+        "value": {
+          "country": "Cuba"
+        }
+      },
+      {
+        "id": "us",
+        "value": {
+          "country": "United States"
+        }
+      }
+    ],
+    "changes": [
+      {
+        "op": "insert",
+        "before_input": 2,
+        "row": {
+          "id": "uk",
+          "value": {
+            "country": "United Kingdom"
+          }
+        }
+      },
+      {
+        "op": "remove",
+        "before_input": 4,
+        "entity_id": "us"
+      }
+    ]
+  }
+}

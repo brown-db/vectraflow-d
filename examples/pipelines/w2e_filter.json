@@ -1,0 +1,12 @@
+{
+  "schema_version": "pipeline.v2",
+  "source": {"id": "news", "type": "replay", "dataset": "w2e_cuba", "count": 16, "arrival_rate": 4.0, "seed": 42},
+  "models": {"decision": {"backend": "fake", "model": "development-fake"}},
+  "steps": [
+    {"id": "cuba_filter", "op": "sem_filter", "model": "decision", "params": {
+      "question": "Does this article report a concrete development in Cuba–United States diplomatic, travel, or trade relations?",
+      "threshold": 0.5
+    }}
+  ],
+  "output": {"id": "results", "type": "events"}
+}

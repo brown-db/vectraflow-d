@@ -1,0 +1,36 @@
+{
+  "schema_version": "pipeline.v2",
+  "source": {
+    "id": "news",
+    "type": "replay",
+    "dataset": "w2e_cuba",
+    "count": 6,
+    "arrival_rate": 1.0,
+    "seed": 42
+  },
+  "models": {
+    "writer": {
+      "backend": "generative",
+      "model": "Qwen/Qwen3.5-4B@851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+    }
+  },
+  "steps": [
+    {
+      "id": "topics",
+      "op": "sem_group_by",
+      "model": "writer",
+      "params": {
+        "instruction": "Assign each article to an existing broad news topic when appropriate; otherwise create a short new topic name and description.",
+        "input_fields": [
+          "text"
+        ],
+        "max_groups": 12,
+        "history_limit": 20
+      }
+    }
+  ],
+  "output": {
+    "id": "results",
+    "type": "events"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "pipeline.v2",
+  "source": {"id": "news", "type": "replay", "dataset": "w2e_cuba", "count": 6, "arrival_rate": 1.0, "seed": 42},
+  "models": {"writer": {"backend": "generative", "model": "Qwen/Qwen3.5-4B@851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"}},
+  "steps": [
+    {"id": "extract", "op": "sem_map", "model": "writer", "params": {
+      "instruction": "Identify the main country and summarize the concrete development in one sentence. Set is_diplomatic to true when this is about diplomatic relations.",
+      "input_fields": ["text"],
+      "output_fields": {"country": "str", "development": "str", "is_diplomatic": "bool"}
+    }},
+    {"id": "classify", "op": "sem_map", "model": "writer", "params": {
+      "instruction": "Classify the development as travel, trade, diplomacy, or other. Return one label in category.",
+      "input_fields": ["country", "development", "is_diplomatic"],
+      "output_fields": {"category": "str"}
+    }}
+  ],
+  "output": {"id": "results", "type": "events"}
+}

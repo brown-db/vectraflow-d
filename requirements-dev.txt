@@ -1,0 +1,4 @@
+# Optional verification tools; install runtime requirements first.
+pytest==8.4.1
+pytest-asyncio==0.25.3
+playwright==1.56.0

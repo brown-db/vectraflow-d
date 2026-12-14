@@ -1,0 +1,20 @@
+{
+  "schema_version": "pipeline.v2",
+  "source": {"id": "posts", "type": "replay", "dataset": "mide", "count": 9, "arrival_rate": 1.0, "seed": 42},
+  "models": {
+    "boundary": {"backend": "fake", "model": "development-fake"},
+    "writer": {"backend": "generative", "model": "Qwen/Qwen3.5-4B@851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"}
+  },
+  "steps": [
+    {"id": "stories", "op": "sem_window", "model": "boundary", "params": {
+      "instruction": "Do these consecutive posts describe the same ongoing event or topic?",
+      "threshold": 0.5, "max_window_size": 3
+    }},
+    {"id": "summarize", "op": "sem_agg", "model": "writer", "params": {
+      "instruction": "Summarize the shared topic and main claims in these posts in two sentences. Report what the posts claim without assuming the claims are true. Set mixed_topics to true when they cover unrelated topics.",
+      "input_fields": ["text"],
+      "output_fields": {"summary": "str", "mixed_topics": "bool"}
+    }}
+  ],
+  "output": {"id": "results", "type": "events"}
+}

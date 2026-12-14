@@ -1,0 +1,65 @@
+{
+  "schema_version": "pipeline.v1",
+  "source": {
+    "id": "arxiv",
+    "type": "rss",
+    "url": "https://rss.arxiv.org/rss/cs.AI",
+    "poll_interval_s": 3600.0,
+    "initial_max_records": 20,
+    "initial_max_age_hours": null,
+    "max_records": null,
+    "max_duration_s": null,
+    "dedup_capacity": 10000
+  },
+  "history": {
+    "server_events": 2000,
+    "browser_events": 1000
+  },
+  "right_source": null,
+  "references": null,
+  "models": {
+    "decision": {
+      "backend": "jev",
+      "model": "ggml-org/Kev-4B-GGUF:Q4_K_M",
+      "checkpoint": null,
+      "verification": "model_identity"
+    }
+  },
+  "steps": [
+    {
+      "id": "research_filter",
+      "op": "cts_filter",
+      "model": "decision",
+      "params": {
+        "question": "Does this paper propose, evaluate, or analyze semantic stream processing, continuous queries over unstructured data, or techniques for efficient LLM inference (including serving, batching, caching, routing, or small-model cascades)? Exclude papers that merely use an LLM for an unrelated application without studying these systems questions.",
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "research_watch",
+      "op": "cts_topk",
+      "model": "decision",
+      "params": {
+        "k": 10,
+        "questions": [
+          {
+            "id": "semantic-streams",
+            "name": "Semantic stream processing",
+            "question": "Would this paper be useful to a researcher building continuous semantic queries over arriving text? Prioritize semantic stream operators, incremental processing, online filtering/ranking/windowing, and query execution systems. A passing mention of streaming or an unrelated use of an LLM is not sufficient."
+          },
+          {
+            "id": "efficient-inference",
+            "name": "Efficient LLM inference",
+            "question": "Does this paper contain a concrete method or systems evaluation that could reduce the latency, compute, or cost of repeated LLM decisions over incoming documents? Prioritize inference serving, batching, caching, cascades, routing, and reuse across queries; exclude efficiency claims confined to unrelated model training."
+          }
+        ],
+        "eligibility_threshold": 0.5,
+        "publication": "incremental_state"
+      }
+    }
+  ],
+  "output": {
+    "id": "results",
+    "type": "events"
+  }
+}

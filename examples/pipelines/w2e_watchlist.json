@@ -1,0 +1,13 @@
+{
+  "schema_version": "pipeline.v2",
+  "source": {"id": "news", "type": "replay", "dataset": "w2e_cuba", "count": 16, "arrival_rate": 4.0, "seed": 42},
+  "models": {"decision": {"backend": "fake", "model": "development-fake"}},
+  "steps": [
+    {"id": "cuba_watch", "op": "sem_topk", "model": "decision", "params": {
+      "scope": "landmark",
+      "publication": "incremental_state", "k": 3, "eligibility_threshold": 0.5,
+      "questions": [{"id": "cuba-us", "name": "Cuba–US relations", "question": "Is this news article important as Cuba–United States relations coverage?\nYes for a concrete diplomatic, travel, or policy development (flights, cruises, an official visit, the embargo).\nNo if it is not about Cuba–US relations, or only a passing mention."}]
+    }}
+  ],
+  "output": {"id": "results", "type": "events"}
+}

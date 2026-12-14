@@ -1,0 +1,18 @@
+{
+  "schema_version": "pipeline.v2",
+  "source": {"id": "posts", "type": "replay", "dataset": "mide", "offset": 3600, "count": 12, "arrival_rate": 4.0, "seed": 42},
+  "models": {"decision": {"backend": "fake", "model": "development-fake"}},
+  "steps": [
+    {"id": "stories", "op": "sem_window", "model": "decision", "params": {
+      "instruction": "Are the previous input and the current input part of the same continuing event, topic, or story? Answer yes when they are the same thread, including a different aspect, a reply, or a fact-check. Answer no when the subject changes.",
+      "threshold": 0.5, "max_window_size": 4
+    }},
+    {"id": "important", "op": "sem_topk", "model": "decision", "params": {
+      "scope": "closed_window",
+      "publication": "window_close",
+      "k": 2,
+      "question": "Does this post contain a concrete factual claim or substantive new detail useful to a reader following this story? Answer no for insults, reactions, or repetition without new information."
+    }}
+  ],
+  "output": {"id": "results", "type": "events"}
+}

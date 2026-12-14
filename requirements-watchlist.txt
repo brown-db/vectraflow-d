@@ -1,0 +1,8 @@
+# Minimal recorded-mode server; use the existing VectraFlow environment for live.
+certifi>=2026.10.23
+fastapi==0.115.11
+uvicorn==0.34.0
+httpx==0.27.2
+
+# Studio Jetstream source (already present in the full VectraFlow lock).
+websockets==15.0.1

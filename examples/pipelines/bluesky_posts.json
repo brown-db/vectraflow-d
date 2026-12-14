@@ -1,0 +1,49 @@
+{
+  "schema_version": "pipeline.v2",
+  "source": {
+    "id": "posts",
+    "type": "jetstream",
+    "url": "wss://jetstream.us-east.bsky.network/xrpc/network.bsky.jetstream.subscribeEvents",
+    "max_records": 50,
+    "max_duration_s": 30.0
+  },
+  "models": {
+    "decision": {
+      "backend": "fake",
+      "model": "development-fake"
+    }
+  },
+  "steps": [
+    {
+      "id": "post_filter",
+      "op": "sem_filter",
+      "model": "decision",
+      "params": {
+        "question": "Does this post discuss artificial intelligence research or software engineering?",
+        "threshold": 0.5
+      }
+    },
+    {
+      "id": "post_watch",
+      "op": "sem_topk",
+      "model": "decision",
+      "params": {
+        "scope": "landmark",
+        "publication": "incremental_state",
+        "k": 3,
+        "eligibility_threshold": 0.5,
+        "questions": [
+          {
+            "id": "research",
+            "name": "AI and engineering",
+            "question": "Is this post useful news about artificial intelligence research or software engineering?"
+          }
+        ]
+      }
+    }
+  ],
+  "output": {
+    "id": "results",
+    "type": "events"
+  }
+}
