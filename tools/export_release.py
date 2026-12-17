@@ -14,7 +14,7 @@ def export(source, destination, *, initialize=False):
     policy = json.loads((source / 'release/excluded-content.json').read_text())
     excluded = set(policy['excluded_paths'])
     paths = subprocess.check_output(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '-z'], cwd=source).decode().split('\0')
-    allowed = {'.github', '.gitignore', 'AGENTS.md', 'LICENSE', 'README.md', 'pyproject.toml',
+    allowed = {'.github', '.gitignore', 'AGENTS.md', 'LICENSE', 'README.md', 'CITATION.bib', 'pyproject.toml',
                'src', 'tests', 'examples', 'web', 'docs', 'release', 'tools'}
     destination.mkdir(parents=True)
     for name in sorted(set(filter(None, paths))):

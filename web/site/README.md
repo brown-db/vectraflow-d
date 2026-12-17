@@ -27,4 +27,4 @@ arXiv titles, abstracts and identifiers are descriptive metadata under CC0 1.0; 
 
 `qa.py` checks deterministic rebuilds, stale asset removal, hashes, local links, excluded content, preserved arXiv evidence and migrated pipeline configuration. Browser checks cover public navigation, the old About redirect, research revisions, inspection, downloads and mobile layouts under `/vectraflow-d/`, rejecting remote asset and API requests. Screenshots and a deterministic review ZIP are retained with its receipt.
 
-The supplied whitepaper at `src/papers/vectraflow-d.pdf` remains linked from the overview. The public build ships no W2E or hydrated MiDe22 assets.
+The overview's whitepaper link points to the canonical [arXiv abstract page](https://arxiv.org/abs/2612.25349). The public build ships no W2E or hydrated MiDe22 assets.

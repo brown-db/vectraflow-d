@@ -132,8 +132,8 @@ async def run():
                 assert await page.locator('.hero .authors li').count() == 4
                 links = await page.locator('.hero .resource-links a').evaluate_all('(links)=>links.map(a=>a.href)')
                 assert len(links) == 4
-                assert sum(url.startswith('https://') for url in links) == 3
-                assert base + 'papers/vectraflow-d.pdf' in links
+                assert sum(url.startswith('https://') for url in links) == 4
+                assert 'https://arxiv.org/abs/2612.25349' in links
                 assert await page.locator('#research, section#authors, .pending').count() == 0
                 assert 'Recorded demonstrations' not in await page.locator('body').inner_text()
                 await page.get_by_role('link', name='Data sources', exact=True).click()

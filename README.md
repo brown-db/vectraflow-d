@@ -7,6 +7,12 @@ VectraFlow operators through `ExecutionGraph`, and displays their actual events.
 The initial release runs from a **source checkout**, using the requirements files
 below. Python package distribution and PyPI publication are future improvements.
 
+## Citation
+
+The whitepaper, [Decision Models for Continuous Semantic Queries in
+VectraFlow-D](https://arxiv.org/abs/2612.25349), describes the system and supported
+functionality. Use the [BibTeX citation](CITATION.bib) when citing this work.
+
 ## Clone and install
 
 Use **Python 3.12 on Linux x86-64** with CPU PyTorch. Other platforms have not
