@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the VectraFlow-D whitepaper using the preferred citation below."
+type: software
+title: "VectraFlow-D"
+authors:
+  - family-names: "Popescu"
+    given-names: "Peter"
+  - family-names: "Chen"
+    given-names: "Shu"
+  - family-names: "Cetintemel"
+    given-names: "Ugur"
+  - family-names: "Raghavan"
+    given-names: "Deepti"
+repository-code: "https://github.com/brown-db/vectraflow-d"
+url: "https://database.cs.brown.edu/vectraflow-d/"
+preferred-citation:
+  type: generic
+  title: "Decision Models for Continuous Semantic Queries in VectraFlow-D"
+  authors:
+    - family-names: "Popescu"
+      given-names: "Peter"
+    - family-names: "Chen"
+      given-names: "Shu"
+    - family-names: "Cetintemel"
+      given-names: "Ugur"
+    - family-names: "Raghavan"
+      given-names: "Deepti"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.25349"

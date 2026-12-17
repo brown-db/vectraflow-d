@@ -9,9 +9,8 @@ below. Python package distribution and PyPI publication are future improvements.
 
 ## Citation
 
-The whitepaper, [Decision Models for Continuous Semantic Queries in
-VectraFlow-D](https://arxiv.org/abs/2612.25349), describes the system and supported
-functionality. Use the [BibTeX citation](CITATION.bib) when citing this work.
+Cite the [whitepaper](https://arxiv.org/abs/2612.25349) using the
+[BibTeX entry](CITATION.bib).
 
 ## Clone and install
 
